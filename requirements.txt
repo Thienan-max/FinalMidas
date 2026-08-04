@@ -1,6 +1,6 @@
 fastapi==0.110.1
 uvicorn==0.29.0
-google-generativeai==0.8.6
+cohere==5.1.8
 faiss-cpu==1.15.0
 pydantic==2.6.4
 python-dotenv==1.0.1

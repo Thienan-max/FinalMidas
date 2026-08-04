@@ -1,6 +1,6 @@
 import os
 import json
-import google.generativeai as genai
+import cohere
 import faiss
 import numpy as np
 from dotenv import load_dotenv
@@ -8,22 +8,20 @@ import time
 import asyncio
 
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-
-model = genai.GenerativeModel('gemini-3.5-flash-lite')
+co = cohere.Client(os.getenv("COHERE_API_KEY"))
 
 # RAG DB variables
 index = None
 chunks = []
 
 def embed_text(text_chunks):
-    # Call Gemini Embedding API
-    result = genai.embed_content(
-        model="models/gemini-embedding-2",
-        content=text_chunks,
-        task_type="retrieval_document"
+    # Call Cohere Embedding API
+    response = co.embed(
+        texts=text_chunks,
+        model='embed-multilingual-v3.0',
+        input_type='search_document'
     )
-    return np.array(result['embedding'], dtype=np.float32)
+    return np.array(response.embeddings, dtype=np.float32)
 
 def init_rag():
     global index, chunks
@@ -36,7 +34,7 @@ def init_rag():
             chunks = json.load(f)
         return
         
-    print("Building FAISS index from textbook...")
+    print("Building FAISS index from textbook using Cohere...")
     textbook_path = r"../midas-react-source/src/data/textbook.js"
     if not os.path.exists(textbook_path):
         print("Textbook not found!")
@@ -74,8 +72,8 @@ def init_rag():
         
     print(f"Created {len(chunks)} chunks. Generating embeddings...")
     
-    # We need to use true batching to avoid 100 RPM quota
-    batch_size = 20
+    # Batch size for Cohere API (up to 96 allowed)
+    batch_size = 90
     all_embeddings = []
     
     for i in range(0, len(chunks), batch_size):
@@ -117,12 +115,12 @@ def search_rag(query, k=3):
         return ""
         
     # Embed query
-    query_emb = genai.embed_content(
-        model="models/gemini-embedding-2",
-        content=query,
-        task_type="retrieval_query"
+    response = co.embed(
+        texts=[query],
+        model='embed-multilingual-v3.0',
+        input_type='search_query'
     )
-    query_vec = np.array([query_emb['embedding']], dtype=np.float32)
+    query_vec = np.array(response.embeddings, dtype=np.float32)
     
     # Search
     distances, indices = index.search(query_vec, k)
@@ -163,8 +161,7 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
     rag_context = search_rag(userPrompt)
     
     if rag_context:
-        sysPrompt += f"""
-\nSử dụng kiến thức từ các đoạn trích Giáo trình Kinh tế Chính trị Mác-Lênin sau đây để trả lời câu hỏi của người dùng:
+        sysPrompt += f"""\n\nSử dụng kiến thức từ các đoạn trích Giáo trình Kinh tế Chính trị Mác-Lênin sau đây để trả lời câu hỏi của người dùng:
 [[TRÍCH ĐOẠN SÁCH TÌM ĐƯỢC]]
 {rag_context}
 [[KẾT THÚC TRÍCH ĐOẠN]]"""
@@ -174,7 +171,11 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
     # Use loop.run_in_executor to avoid blocking the async event loop with sync API call
     loop = asyncio.get_event_loop()
     def api_call():
-        response = model.generate_content(finalPrompt)
+        response = co.chat(
+            message=finalPrompt,
+            model='command-r',
+            temperature=0.3
+        )
         return response.text
         
     try:
@@ -182,7 +183,7 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
         return reply.strip()
     except Exception as e:
         print(f"Error generating response: {e}")
-        return "Lỗi kết nối AI Advisor. Vui lòng kiểm tra lại cấu hình."
+        return "Lỗi kết nối AI Advisor (Cohere). Vui lòng kiểm tra lại cấu hình."
 
 # Build index on script load (or load from disk)
 init_rag()
