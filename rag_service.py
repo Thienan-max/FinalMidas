@@ -173,7 +173,7 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
     def api_call():
         response = co.chat(
             message=finalPrompt,
-            model='command-r',
+            model='command-a-03-2025',
             temperature=0.3
         )
         return response.text
