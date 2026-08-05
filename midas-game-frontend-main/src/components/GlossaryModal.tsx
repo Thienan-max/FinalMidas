@@ -1,40 +1,53 @@
-import React, { useState } from 'react';
-import { GLOSSARY_TERMS } from '../data/glossaryData';
-import { BookOpen, Search, X } from 'lucide-react';
-import { FormattedText } from './FormattedText';
+import React, { useState } from "react";
+import { GLOSSARY_TERMS } from "../data/glossaryData";
+import { BookOpen, Search, X } from "lucide-react";
+import { FormattedText } from "./FormattedText";
 
 interface GlossaryModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+export const GlossaryModal: React.FC<GlossaryModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   if (!isOpen) return null;
 
-  const categories = ['All', 'Marxism', 'Monetary', 'Inflation', 'Wealth', 'Policy'];
+  const categories = [
+    "All",
+    "Marxism",
+    "Monetary",
+    "Inflation",
+    "Wealth",
+    "Policy",
+  ];
   const categoryLabels: Record<string, string> = {
-    All: 'Tất cả',
-    Marxism: 'Mác - Lênin',
-    Monetary: 'Tiền tệ',
-    Inflation: 'Lạm phát',
-    Wealth: 'Tài sản',
-    Policy: 'Chính sách',
+    All: "Tất cả",
+    Marxism: "Mác - Lênin",
+    Monetary: "Tiền tệ",
+    Inflation: "Lạm phát",
+    Wealth: "Tài sản",
+    Policy: "Chính sách",
   };
 
   const categoryMap: Record<string, string> = {
-    Marxism: 'Mác - Lênin',
-    Monetary: 'Tiền tệ',
-    Inflation: 'Lạm phát',
-    Wealth: 'Tài sản',
-    Policy: 'Chính sách',
+    Marxism: "Mác - Lênin",
+    Monetary: "Tiền tệ",
+    Inflation: "Lạm phát",
+    Wealth: "Tài sản",
+    Policy: "Chính sách",
   };
 
   const filteredTerms = GLOSSARY_TERMS.filter((item) => {
     const targetCat = categoryMap[selectedCategory];
-    const matchesCategory = selectedCategory === 'All' || item.category === targetCat || item.category === selectedCategory;
+    const matchesCategory =
+      selectedCategory === "All" ||
+      item.category === targetCat ||
+      item.category === selectedCategory;
     const matchesQuery =
       item.term.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.definition.toLowerCase().includes(searchQuery.toLowerCase());
@@ -81,15 +94,15 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5 text-xs font-sans">
+          <div className="flex flex-wrap gap-2 font-sans">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 border text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                className={`border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
-                    : 'bg-[#181818] text-gray-300 border-[#D4AF37]/20 hover:border-[#D4AF37]'
+                    ? "bg-[#D4AF37] text-black border-[#D4AF37]"
+                    : "bg-[#181818] text-gray-300 border-[#D4AF37]/20 hover:border-[#D4AF37]"
                 }`}
               >
                 {categoryLabels[cat] || cat}
@@ -111,7 +124,9 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
                 className="bg-[#151515] border border-[#D4AF37]/20 p-4 space-y-2 hover:border-[#D4AF37]/50 transition-all"
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="text-base font-serif text-gray-100 uppercase tracking-wide">{item.term}</h4>
+                  <h4 className="text-base font-serif text-gray-100 uppercase tracking-wide">
+                    {item.term}
+                  </h4>
                   <span className="text-[9px] font-sans uppercase tracking-widest bg-[#D4AF37]/10 text-[#D4AF37] px-2 py-0.5 border border-[#D4AF37]/30">
                     {categoryLabels[item.category] || item.category}
                   </span>
@@ -128,7 +143,9 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
                 )}
 
                 <div className="text-[11px] font-sans text-gray-400 italic pt-2 border-t border-[#D4AF37]/10">
-                  <strong className="text-[#D4AF37] font-serif not-italic uppercase text-[10px] tracking-wider">Ví dụ: </strong>
+                  <strong className="text-[#D4AF37] font-serif not-italic uppercase text-[10px] tracking-wider">
+                    Ví dụ:{" "}
+                  </strong>
                   <FormattedText text={item.historicalExample} />
                 </div>
               </div>
@@ -142,7 +159,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
             onClick={onClose}
             className="px-5 py-2 border border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#D4AF37] font-semibold text-xs uppercase tracking-[0.2em] transition-all cursor-pointer"
           >
-            Đóng Thuật Ngữ
+            Đóng
           </button>
         </div>
       </div>

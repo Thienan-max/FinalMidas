@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
-import { GameRound, ChoiceOption } from '../types';
-import { Sparkles, History, Scroll, CheckCircle2, ChevronRight } from 'lucide-react';
-import { soundFx } from '../utils/audio';
-import { FormattedText } from './FormattedText';
+import React, { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  History,
+  Sparkles,
+} from "lucide-react";
+import { ChoiceOption, GameRound } from "../types";
+import { soundFx } from "../utils/audio";
+import { FormattedText } from "./FormattedText";
 
 interface RoundViewProps {
   round: GameRound;
@@ -18,174 +25,224 @@ export const RoundView: React.FC<RoundViewProps> = ({
   onSelectOption,
 }) => {
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [showContext, setShowContext] = useState(false);
 
-  const handleChoose = (option: ChoiceOption) => {
+  useEffect(() => {
+    setSelectedOptionId(null);
+    setShowContext(false);
+  }, [round.id]);
+
+  const activeOption = selectedOptionId
+    ? (round.options.find((option) => option.id === selectedOptionId) ?? null)
+    : null;
+
+  const handleConfirm = () => {
+    if (!activeOption) return;
     soundFx.playCoinSound();
-    onSelectOption(option);
+    onSelectOption(activeOption);
   };
 
-  const activeOption = round.options.find((o) => o.id === selectedOptionId) || round.options[0];
-
   return (
-    <div id={`round-view-${round.id}`} className="max-w-7xl mx-auto my-4 space-y-6">
-      {/* Main Container Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#121212] border-2 border-[#D4AF37]/80 shadow-2xl relative overflow-hidden">
-        
-        {/* Left Column (8 cols): Phase, Title, Scenario, Options */}
-        <div className="lg:col-span-8 p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#D4AF37]/30">
-          <div>
-            {/* Header Phase indicator */}
-            <div className="mb-6 flex items-center gap-4">
-              <span className="text-[#D4AF37] text-xs font-sans tracking-[0.3em] uppercase font-semibold">
-                Giai đoạn {roundIndex + 1} / {totalRounds}
-              </span>
-              <div className="h-px flex-1 bg-gradient-to-r from-[#D4AF37] to-transparent" />
-            </div>
-
-            {/* Title */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl mb-4 font-light font-serif leading-tight text-gray-100">
-              {round.title}
-            </h2>
-
-            <p className="text-lg font-serif italic text-[#D4AF37] mb-6">
-              {round.subtitle}
-            </p>
-
-            {/* Narrative Intro (P0) */}
-            {round.narrativeIntro && (
-              <p className="text-sm font-serif italic text-gray-400 mb-6">
-                {round.narrativeIntro}
-              </p>
-            )}
-
-            {/* Scenario Description */}
-            <div className="text-base sm:text-lg text-gray-300 leading-relaxed mb-8 font-sans">
-              <FormattedText text={round.scenario} />
-            </div>
-
-            {/* Historical Parallel */}
-            <div className="mb-8 p-4 bg-[#151515] border-l-2 border-[#D4AF37] text-xs sm:text-sm text-gray-300 flex items-start space-x-3 font-serif italic">
-              <History className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <FormattedText text={round.historicalNote} />
-              </div>
-            </div>
-          </div>
-
-          {/* Options Selection */}
-          <div>
-            <div className="flex items-center space-x-2 text-xs font-semibold text-[#D4AF37] uppercase tracking-[0.2em] mb-4">
-              <Scroll className="w-4 h-4 text-[#D4AF37]" />
-              <span>Sắc Lệnh Quyết Định Hoàng Gia:</span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {round.options.map((option) => {
-                const isSelected = selectedOptionId === option.id;
-
-                return (
-                  <div
-                    key={option.id}
-                    onClick={() => setSelectedOptionId(option.id)}
-                    className={`p-4 border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
-                      isSelected
-                        ? 'border-[#D4AF37] bg-[#D4AF37]/15 shadow-[0_0_20px_rgba(212,175,55,0.2)]'
-                        : 'border-[#D4AF37]/30 bg-[#151515] hover:border-[#D4AF37]/70 hover:bg-[#1a1a1a]'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <div>
-                          {option.advisorRole && (
-                            <span className="text-[10px] text-[#D4AF37] tracking-wider uppercase font-sans mb-1 block">
-                              Phe Đề Xuất: {option.advisorRole}
-                            </span>
-                          )}
-                          <h3 className="text-sm font-serif font-bold text-gray-100 pr-2">
-                            {option.title}
-                          </h3>
-                        </div>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />}
-                      </div>
-
-                      <div className="text-xs text-gray-400 leading-relaxed mb-3 font-sans">
-                        <FormattedText text={option.description} />
-                      </div>
-
-                      <div className="p-2 bg-black/40 border border-[#D4AF37]/20 text-[10px] text-gray-300 mb-3 font-sans">
-                        <span className="text-[#D4AF37] font-semibold block mb-0.5">Tiền lệ:</span>
-                        <FormattedText text={option.historicalContext} />
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="mb-3 text-[10px] uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 border border-[#D4AF37]/20 inline-block font-sans">
-                        {option.economicConcept}
-                      </div>
-
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleChoose(option);
-                        }}
-                        className={`w-full py-2.5 px-3 border border-[#D4AF37] transition-all tracking-widest uppercase text-xs font-semibold flex items-center justify-center space-x-1 cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#D4AF37] text-black hover:bg-yellow-400'
-                            : 'bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#D4AF37]'
-                        }`}
-                      >
-                        <span>Ban Sắc Lệnh</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+    <section
+      id={`round-view-${round.id}`}
+      className="overflow-hidden border border-[#D4AF37]/55 bg-[#101010] shadow-[0_24px_70px_rgba(0,0,0,0.35)]"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/20 bg-[#161616] px-5 py-3.5 sm:px-7">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-[#D4AF37] sm:text-sm">
+            Vòng {roundIndex + 1} / {totalRounds}
+          </span>
+          <div className="hidden items-center gap-1.5 sm:flex">
+            {Array.from({ length: totalRounds }).map((_, index) => (
+              <span
+                key={index}
+                className={`h-1.5 w-8 ${
+                  index <= roundIndex ? "bg-[#D4AF37]" : "bg-stone-700"
+                }`}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Right Column (4 cols): Advisor Counsel & Projections */}
-        <aside className="lg:col-span-4 bg-[#1a1a1a] p-6 sm:p-8 flex flex-col justify-between relative">
-          <div className="space-y-6">
+        <button
+          type="button"
+          onClick={() => setShowContext((value) => !value)}
+          className="inline-flex items-center gap-2 border border-stone-700 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-stone-300 transition-colors hover:border-[#D4AF37]/70 hover:text-[#D4AF37]"
+        >
+          <History className="h-4 w-4" />
+          <span>{showContext ? "Ẩn bối cảnh" : "Mở bối cảnh"}</span>
+          {showContext ? (
+            <ChevronUp className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5" />
+          )}
+        </button>
+      </header>
+
+      <div className="px-5 pb-5 pt-6 sm:px-7 sm:pb-7 lg:px-9">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
+              {round.subtitle}
+            </p>
+            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-stone-100 sm:text-4xl lg:text-[2.75rem]">
+              {round.title}
+            </h2>
+          </div>
+
+          <div className="shrink-0 border-l-2 border-[#D4AF37] bg-[#D4AF37]/8 px-4 py-2.5 lg:max-w-xs">
+            <p className="text-xs uppercase tracking-[0.12em] text-stone-500">
+              Mục tiêu lớp học
+            </p>
+            <p className="mt-1 text-sm font-semibold text-stone-200">
+              Chọn chính sách tạo ra thịnh vượng thực
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 max-w-6xl text-base leading-7 text-stone-300 sm:text-lg sm:leading-8 lg:text-xl">
+          <FormattedText text={round.scenario} />
+        </div>
+
+        {showContext && (
+          <div className="mt-5 grid gap-3 border-t border-stone-800 pt-5 lg:grid-cols-2">
+            {round.narrativeIntro && (
+              <div className="border border-stone-800 bg-[#151515] p-4">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#D4AF37]">
+                  Dấu vọng thần thoại
+                </p>
+                <div className="text-sm italic leading-6 text-stone-400 sm:text-base">
+                  <FormattedText text={round.narrativeIntro} />
+                </div>
+              </div>
+            )}
+
+            <div className="border border-stone-800 bg-[#151515] p-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#D4AF37]">
+                Tiền lệ lịch sử
+              </p>
+              <div className="text-sm leading-6 text-stone-300 sm:text-base">
+                <FormattedText text={round.historicalNote} />
+              </div>
+            </div>
+
+            {activeOption && (
+              <div className="border border-[#D4AF37]/25 bg-[#17150f] p-4 lg:col-span-2">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#D4AF37]">
+                  Phân tích phương án đang chọn
+                </p>
+                <div className="text-sm leading-6 text-stone-300 sm:text-base">
+                  <FormattedText text={activeOption.historicalContext} />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="mt-7 border-t border-[#D4AF37]/20 pt-5">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h3 className="text-[#D4AF37] text-xs tracking-[0.2em] uppercase mb-4 font-sans font-semibold">
-                Lời Khuyên Của Cố Vấn
-              </h3>
-              <div className="p-6 border border-[#D4AF37]/30 bg-black/40 rounded-sm italic text-gray-300 leading-relaxed relative font-serif text-sm sm:text-base">
-                "{activeOption.advisorQuote}"
-                {activeOption.mythEcho && (
-                  <p className="mt-4 text-xs text-gray-500 italic">
-                    {activeOption.mythEcho}
-                  </p>
-                )}
-                <span className="absolute -bottom-2 -right-2 text-3xl text-[#D4AF37] opacity-20 font-serif">"</span>
-              </div>
-            </div>
-
-            <div className="space-y-3 p-4 bg-[#151515] border border-[#D4AF37]/20">
-              <h3 className="text-[#D4AF37] text-xs tracking-widest uppercase font-sans font-semibold">
-                Khái Niệm Kinh Tế Hiện Hành
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed font-sans">
-                {activeOption.economicConcept}
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
+                Chọn sắc lệnh
               </p>
-              <div className="h-1 bg-gray-800 w-full overflow-hidden mt-2">
-                <div className="h-full bg-[#D4AF37] w-3/4 animate-pulse"></div>
-              </div>
-              <p className="text-[10px] text-gray-500 font-sans tracking-wider uppercase">
-                Mức độ tác động chính sách mô phỏng: Cao
+              <p className="mt-1 text-sm text-stone-500 sm:text-base">
+                Chọn một phương án để nghe cố vấn trước khi quyết định.
               </p>
             </div>
+            <p className="text-xs uppercase tracking-[0.12em] text-stone-600">
+              Không thể hoàn tác sau khi ban lệnh
+            </p>
           </div>
 
-          <div className="mt-8 p-4 border-t border-[#D4AF37]/20 text-center">
-            <span className="text-[10px] text-[#D4AF37] tracking-[0.2em] uppercase font-sans">
-              Vòng {roundIndex + 1} / {totalRounds} • Năm Vương Quốc {10 + roundIndex * 2}
-            </span>
+          <div className="grid gap-3 lg:grid-cols-3">
+            {round.options.map((option, index) => {
+              const isSelected = selectedOptionId === option.id;
+
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSelectedOptionId(option.id)}
+                  className={`group relative isolate box-border flex min-h-56 flex-col overflow-hidden border-2 p-5 text-left transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${
+                    isSelected
+                      ? "border-[#D4AF37] shadow-[0_0_28px_rgba(212,175,55,0.16)]"
+                      : "border-stone-700 hover:border-[#D4AF37]/75"
+                  }`}
+                >
+                  <img
+                    src={option.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 -z-10 transition-colors ${
+                      isSelected
+                        ? "bg-gradient-to-t from-[#11100c] via-[#11100c]/90 to-[#4b3c13]/30"
+                        : "bg-gradient-to-t from-[#111111] via-[#111111]/92 to-black/30 group-hover:via-[#111111]/86"
+                    }`}
+                  />
+                  <div className="flex w-full items-start justify-between gap-3">
+                    <span className="inline-flex h-8 min-w-8 items-center justify-center border border-[#D4AF37]/55 bg-black/55 px-2 text-sm font-bold text-[#E5C34C] backdrop-blur-sm">
+                      0{index + 1}
+                    </span>
+                    {isSelected ? (
+                      <span className="inline-flex h-8 min-w-24 items-center justify-center gap-1.5 bg-[#D4AF37] px-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#161208]">
+                        <CheckCircle2 className="h-4 w-4" /> Đã chọn
+                      </span>
+                    ) : (
+                      <span className="inline-flex h-8 min-w-24 items-center justify-center bg-black/55 px-2.5 text-xs uppercase tracking-[0.1em] text-stone-300 backdrop-blur-sm">
+                        Chọn
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-auto pt-12">
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#D4AF37]">
+                      {option.advisorRole ?? "Hội đồng Hoàng gia"}
+                    </p>
+                    <h3 className="mt-1.5 text-xl font-semibold leading-snug text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.9)] sm:text-2xl lg:text-xl xl:text-2xl">
+                      {option.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-300 sm:text-base">
+                      {option.description}
+                    </p>
+
+                    <span className="mt-3 block line-clamp-1 border-t border-white/15 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-[#E5C34C]">
+                      {option.economicConcept}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
-        </aside>
+
+          {activeOption && (
+            <div className="mt-4 grid items-center gap-4 border border-[#D4AF37]/35 bg-[#181711] p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="min-w-0">
+                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#D4AF37]">
+                  <Sparkles className="h-4 w-4" />
+                  Lời cố vấn
+                </div>
+                <p className="line-clamp-2 text-base italic leading-7 text-stone-300 sm:text-lg">
+                  “{activeOption.advisorQuote}”
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleConfirm}
+                className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#D4AF37] px-7 text-sm font-bold uppercase tracking-[0.12em] text-[#161208] transition-colors hover:bg-[#E5C34C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+              >
+                Ban sắc lệnh
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
