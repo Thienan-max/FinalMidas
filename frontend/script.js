@@ -222,7 +222,7 @@ function makeChoice(choice) {
 
 async function notifyTurnUpdate() {
     try {
-        await fetch('https://midas-game-1.onrender.com/chat', {
+        await fetch('https://midas-game-c2bp.onrender.com/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

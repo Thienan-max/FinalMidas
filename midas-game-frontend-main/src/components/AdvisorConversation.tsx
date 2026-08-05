@@ -81,7 +81,7 @@ export const AdvisorConversation: React.FC<AdvisorConversationProps> = ({
     setIsLoading(true);
 
     try {
-      const response = await fetch(`https://midas-game-1.onrender.com/chat`, {
+      const response = await fetch(`https://midas-game-c2bp.onrender.com/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
