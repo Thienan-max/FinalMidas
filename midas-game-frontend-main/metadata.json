@@ -1,0 +1,8 @@
+{
+  "name": "Remix The Midas Paradox",
+  "description": "An educational economic simulation exploring inflation, money supply, real output, and the paradox of gold versus true wealth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

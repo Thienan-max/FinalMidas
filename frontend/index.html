@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nghịch Lý Midas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Màn hình tiêu đề -->
+    <div id="title-screen" class="screen active">
+        <h1 class="glow-text">NGHỊCH LÝ MIDAS</h1>
+        <p class="tagline">Khi mọi thứ đều hóa thành vàng, liệu vương quốc có thực sự trở nên giàu có?</p>
+        <p class="subtitle">Trò chơi mô phỏng kinh tế · 5–7 phút · Dựa trên huyền thoại vua Midas</p>
+        <button id="start-btn" class="gold-btn">BẮT ĐẦU TRỊ VÌ</button>
+    </div>
+
+    <!-- Màn hình Lời dẫn nhập -->
+    <div id="intro-screen" class="screen hidden">
+        <div class="intro-text-container">
+            <p class="intro-paragraph">Nhiều năm trước, bàn tay này từng khiến mọi thứ nó chạm vào hóa thành vàng. Cả những đóa hồng trong vườn. Cả ly rượu trên bàn tiệc. Và, trong một khoảnh khắc định mệnh, cả đứa con gái duy nhất của ngài.</p>
+            <p class="intro-paragraph">Midas đã quỳ trước dòng sông Pactolus, để nước cuốn trôi lời nguyền khỏi đôi tay mình. Ngài thề sẽ không bao giờ để vàng đứng trên mạng sống của bất kỳ ai nữa.</p>
+            <p class="intro-paragraph">Giờ đây, ngài không còn phép thuật — chỉ còn ngai vàng, một ngân khố cạn kiệt, và một vương quốc đang chờ ngài chứng minh rằng bài học năm xưa là thật.</p>
+        </div>
+        <button id="continue-intro-btn" class="gold-btn mt-4">TIẾP TỤC</button>
+    </div>
+
+    <!-- Màn hình chơi game -->
+    <div id="game-screen" class="screen hidden">
+        <div class="dashboard">
+            <div class="indicators">
+                <div class="indicator" id="ind-gold">
+                    <span class="ind-label">Vàng</span>
+                    <span class="ind-value" id="val-gold">1000</span>
+                </div>
+                <div class="indicator" id="ind-money">
+                    <span class="ind-label">Tiền</span>
+                    <span class="ind-value" id="val-money">1000</span>
+                </div>
+                <div class="indicator" id="ind-output">
+                    <span class="ind-label">Sản Lượng</span>
+                    <span class="ind-value" id="val-output">1000</span>
+                </div>
+                <div class="indicator" id="ind-price">
+                    <span class="ind-label">Mức Giá</span>
+                    <span class="ind-value" id="val-price">100</span>
+                </div>
+                <div class="indicator" id="ind-trust">
+                    <span class="ind-label">Niềm Tin</span>
+                    <span class="ind-value" id="val-trust">100%</span>
+                </div>
+                <div class="indicator" id="ind-living">
+                    <span class="ind-label">Đời Sống</span>
+                    <span class="ind-value" id="val-living">100</span>
+                </div>
+            </div>
+            
+            <div class="story-panel">
+                <h2 id="round-title">Vòng 1: Cái chạm vàng</h2>
+                <p id="round-scenario">Midas muốn nhanh chóng làm đầy kho bạc...</p>
+            </div>
+            
+            <div class="choices" id="choices-container">
+                <!-- Buttons will be injected here via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình báo cáo cuối nhiệm kỳ -->
+    <div id="report-screen" class="screen hidden">
+        <h2 class="report-title">BÁO CÁO CUỐI NHIỆM KỲ</h2>
+        <h3 id="kingdom-title" class="gold-text">Danh Hiệu</h3>
+        <p>Điểm thịnh vượng: <span id="prosperity-score">0</span></p>
+        
+        <div class="report-grid">
+            <div class="metrics-comparison">
+                <h4>Biến động chỉ số</h4>
+                <table id="metrics-table">
+                    <tr><th>Chỉ số</th><th>Bắt đầu</th><th>Kết thúc</th></tr>
+                    <!-- Injected via JS -->
+                </table>
+            </div>
+            <div class="chart-container">
+                <canvas id="macro-chart"></canvas>
+            </div>
+        </div>
+        
+        <div class="decision-log">
+            <h4>Nhật ký Quyết định</h4>
+            <ul id="audit-log-list"></ul>
+        </div>
+        
+        <div class="strategic-synopsis">
+            <h4>Phân tích chiến lược</h4>
+            <p id="synopsis-text"></p>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="replay-btn" class="gold-btn outline">Trị vì lại từ đầu</button>
+        </div>
+    </div>
+
+    <!-- Nút Chat Tương Tác -->
+    <div id="chat-widget-btn" class="chat-widget-btn glow">
+        💬 Cố Vấn
+    </div>
+
+    <!-- Hộp Chat Nhỏ -->
+    <div id="chat-widget-container" class="chat-widget-container hidden">
+        <div class="chat-widget-header">
+            <h3>Cố Vấn Hoàng Gia</h3>
+            <button id="close-chat-btn" class="close-chat-btn">✖</button>
+        </div>
+        <div id="chat-box" class="chat-box">
+            <div class="message advisor">
+                Kính chào bệ hạ! Thần luôn túc trực để tư vấn kinh tế cho ngài. Ngài có thắc mắc gì không?
+            </div>
+        </div>
+        
+        <div class="suggested-questions" id="suggested-questions">
+            <!-- Injected via JS -->
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Hỏi cố vấn...">
+            <button id="send-btn" class="gold-btn small-btn">Gửi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

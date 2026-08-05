@@ -1,0 +1,432 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .crown-icon {
+    font-family: 'Cinzel', serif;
+    color: #D4AF37;
+}
+
+/* Particles Background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Typography & General */
+.main-title {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    text-align: center;
+}
+
+.crown-icon {
+    font-size: 5rem;
+    margin-bottom: -1rem;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+}
+
+.tagline {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-style: italic;
+    color: #ccc;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 3rem;
+}
+
+.gold-text {
+    color: #D4AF37;
+}
+
+/* Buttons */
+.gold-btn {
+    background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+    color: #121212;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.gold-btn.glow:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+}
+
+.gold-btn.outline {
+    background: transparent;
+    color: #D4AF37;
+    border: 2px solid #D4AF37;
+}
+
+.gold-btn.outline:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.choice-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #fff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.choice-btn:hover {
+    background: rgba(212, 175, 55, 0.3);
+    border-color: #D4AF37;
+    transform: translateX(5px);
+}
+
+.mt-4 {
+    margin-top: 2rem;
+}
+
+/* Dashboard & Game */
+.dashboard {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 15px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.indicators {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.indicator {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 2px solid #D4AF37;
+    transition: transform 0.3s ease;
+}
+
+.indicator.changed {
+    animation: flashGold 1s ease;
+}
+
+@keyframes flashGold {
+    0% { background: rgba(212, 175, 55, 0.5); }
+    100% { background: rgba(255, 255, 255, 0.05); }
+}
+
+.ind-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+}
+
+.ind-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #D4AF37;
+}
+
+.story-panel {
+    margin-bottom: 2rem;
+    border-left: 4px solid #D4AF37;
+    padding-left: 1rem;
+}
+
+.story-panel h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.story-panel p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Report Screen */
+.report-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+#kingdom-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.decision-log {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #D4AF37;
+    margin-bottom: 2rem;
+}
+
+.decision-log h4 {
+    margin-bottom: 1rem;
+    color: #D4AF37;
+}
+
+.decision-log ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.decision-log li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.decision-log li:last-child {
+    border-bottom: none;
+}
+
+.strategic-synopsis {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    color: #D4AF37;
+}
+
+.chart-container {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.strategic-synopsis {
+    max-width: 1000px;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.strategic-synopsis h4 {
+    margin-bottom: 0.5rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Chat Widget */
+.chat-widget-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+    color: #121212;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.chat-widget-btn:hover {
+    transform: translateY(-5px);
+}
+
+.chat-widget-container {
+    position: fixed;
+    bottom: 6rem;
+    right: 2rem;
+    width: 400px;
+    height: 550px;
+    background: rgba(18, 18, 18, 0.95);
+    border: 2px solid #D4AF37;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.chat-widget-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.chat-widget-header {
+    background: rgba(212, 175, 55, 0.1);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 15px 15px 0 0;
+}
+
+.chat-widget-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.close-chat-btn {
+    background: transparent;
+    border: none;
+    color: #D4AF37;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message {
+    max-width: 85%;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    line-height: 1.4;
+    font-size: 0.95rem;
+}
+
+.message.advisor {
+    align-self: flex-start;
+    background: rgba(212, 175, 55, 0.15);
+    border-left: 3px solid #D4AF37;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.1);
+    border-right: 3px solid #fff;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.chat-input-area input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 0.8rem 1rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+.chat-input-area input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+.small-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+}
+
+.suggested-questions {
+    padding: 0 1rem 1rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.suggestion-tag {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.suggestion-tag:hover {
+    background: rgba(212, 175, 55, 0.4);
+}
