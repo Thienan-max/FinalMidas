@@ -1,0 +1,79 @@
+THE MIDAS PARADOX
+Interactive Economic Simulation Game — System Specification & Prompt Architecture
+
+1. Executive Game Overview
+Title: The Midas Paradox (Nghịch Lý Midas)
+Tagline: “When everything turns to gold, is the kingdom truly wealthy?”
+Genre: Economic Simulation / Interactive Narrative Game
+Playtime: 5 – 7 Minutes
+Core Concept: An educational interactive experience demonstrating key macroeconomic principles—specifically distinguishing between nominal monetary wealth (gold/money) and real productive wealth (goods, services, and productive capacity).
+2. Title Screen & Visual Architecture
+UI & Visual Styling Specifications:
+Background Theme: Deep, dark luxury aesthetic (Slate Charcoal / Obsidian Black #121212).
+Color Palette: Midas Gold (#D4AF37) accents against dark background; regal gold typography.
+Iconography: Stylized royal crown emblem positioned above the main game title.
+Visual Dynamics: Subtle ambient lighting with gently drifting golden light particles in the background.
+Typography: Large, majestic serif headline font for title; modern clean sans-serif for secondary text.
+Call to Action (CTA): High-contrast, prominent 'START GAME' button with a glowing hover effect.
+User Flow: Clicking 'START GAME' transitions directly into the narrative introduction or Round 1.
+3. Kingdom Economic Indicators (State Engine)
+The game tracks six interconnected macroeconomic metrics that update dynamically after every decision:
+
+4. Four-Round Simulation Dynamics
+Round 1 — The Golden Touch
+Scenario: King Midas seeks to rapidly fill the treasury using his magic touch.
+Decision Choices:
+Option A: Transmute palace decorations into pure gold.
+Option B: Transmute productive agricultural tools and machinery into gold.
+Option C: Transmute only a strictly limited, controlled amount of gold.
+Option D: Refrain from using transmutation; focus entirely on physical production.
+
+Round 2 — Minting Currency
+Scenario: The royal court proposes using the newly acquired gold to mint coins and distribute them to the citizenry.
+Decision Choices:
+Option A: Mint and distribute a massive volume of new coins.
+Option B: Mint coins strictly proportional to real production growth.
+Option C: Mint no additional coins.
+Option D: Invest treasury gold into agricultural technology and infrastructure.
+
+Round 3 — Inflationary Pressures
+Scenario: Bread prices surge rapidly; citizens begin panic-hoarding goods and losing confidence in the currency.
+Decision Choices:
+Option A: Issue emergency stimulus/relief cash directly to households.
+Option B: Reduce the rate of money minting.
+Option C: Direct capital investments toward expanding goods and food output.
+Option D: Impose strict price ceilings on essential goods.
+
+Round 4 — Exogenous Supply Shock (Crop Failure)
+Scenario: A severe drought causes a sharp, disastrous drop in agricultural output.
+Decision Choices:
+Option A: Use treasury gold reserves to import food from neighboring kingdoms.
+Option B: Print emergency relief money for citizens.
+Option C: Invest heavily in irrigation and agricultural recovery.
+Option D: Lock treasury gold away to maintain high reserve figures.
+
+5. End-of-Term Performance Report Screen
+Upon completing Round 4, the player is presented with a comprehensive summary dashboard comprising:
+Kingdom Title Awarded: A descriptive title based on gameplay performance (e.g., 'Midas the Illusory', 'The Inflationist King', 'The Wise Economist').
+Prosperity Score: A composite numerical score evaluated across final metrics.
+Baseline vs. Final Comparison: Side-by-side metric table comparing initial state to final state.
+Analytical Macro Chart: A multi-variable timeline graph illustrating trajectories of Money Supply, Output, and Price Level over the 4 rounds.
+Decision Audit Log: A chronological recap of all four player choices.
+Strategic Synopsis: A concise textual explanation detailing why the kingdom reached its final state.
+Action Triggers: 'Ask AI Royal Advisor' button and 'Replay Simulation' button.
+6. AI Royal Advisor Chatbot Integration
+After the final report screen, the player can consult an AI Royal Advisor. The chatbot is injected with full context of the session:
+Complete log of 4 decision choices made by the player.
+Initial baseline kingdom metrics vs. Final ending metrics.
+Round-by-round quantitative delta and dynamic progression.
+Assigned Kingdom Title & Prosperity Score.
+Suggested User Questions / Prompt Starters:
+“Why did living standards decline even though my gold reserves were massive?”
+“Why does distributing more money lead to higher prices instead of prosperity?”
+“Which single decision was my biggest economic mistake?”
+“Is expanding the money supply always bad for an economy?”
+“How exactly does gold differ from real economic wealth?”
+“What decisions should I change if I replay the simulation?”
+7. Copy-Paste Master Prompt for AI Execution
+You can copy the system prompt below directly into an LLM (ChatGPT / Claude / Gemini) to instantly generate or run this game:
+

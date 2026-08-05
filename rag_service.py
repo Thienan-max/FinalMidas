@@ -1,32 +1,31 @@
 import os
 import json
-import cohere
 import faiss
 import numpy as np
 from dotenv import load_dotenv
 import time
 import asyncio
+import google.generativeai as genai
 
 load_dotenv()
-co = cohere.Client(os.getenv("COHERE_API_KEY"))
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 # RAG DB variables
 index = None
 chunks = []
 
 def embed_text(text_chunks):
-    # Call Cohere Embedding API
-    response = co.embed(
-        texts=text_chunks,
-        model='embed-multilingual-v3.0',
-        input_type='search_document'
+    # Call Gemini Embedding API
+    result = genai.embed_content(
+        model="models/gemini-embedding-001",
+        content=text_chunks,
+        task_type="retrieval_document",
+        output_dimensionality=768
     )
-    return np.array(response.embeddings, dtype=np.float32)
+    return np.array(result['embedding'], dtype=np.float32)
 
 def init_rag():
     global index, chunks
-    # This function is supposed to run once when the server starts.
-    # We will build the index and save it to disk to avoid rebuilding it.
     if os.path.exists('faiss_index.bin') and os.path.exists('chunks.json'):
         print("Loading existing FAISS index...")
         index = faiss.read_index('faiss_index.bin')
@@ -34,45 +33,32 @@ def init_rag():
             chunks = json.load(f)
         return
         
-    print("Building FAISS index from textbook using Cohere...")
-    textbook_path = r"../midas-react-source/src/data/textbook.js"
+    print("Building FAISS index from textbook using Gemini...")
+    textbook_path = "extracted_docx.md"
     if not os.path.exists(textbook_path):
         print("Textbook not found!")
         return
         
     with open(textbook_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-        
-    # Extract just the raw text
-    import re
-    match = re.search(r'const TEXTBOOK_CONTENT = `(.*?)`;', content, re.DOTALL)
-    if match:
-        raw_text = match.group(1)
-    else:
-        # Fallback if it's a JSON string
-        match2 = re.search(r'const TEXTBOOK_CONTENT = (.*?);\n$', content, re.DOTALL)
-        if match2:
-            raw_text = json.loads(match2.group(1))
-        else:
-            raw_text = content
+        raw_text = f.read()
             
-    # Simple chunking: split by paragraphs
     paragraphs = [p.strip() for p in raw_text.split('\n\n') if len(p.strip()) > 100]
     
-    # We will merge small paragraphs to form ~1000 character chunks
     current_chunk = ""
+    OVERLAP_CHARS = 180
     for p in paragraphs:
         if len(current_chunk) + len(p) < 1500:
             current_chunk += p + " "
         else:
             chunks.append(current_chunk)
-            current_chunk = p + " "
+            overlap = current_chunk[-OVERLAP_CHARS:] if len(current_chunk) > OVERLAP_CHARS else current_chunk
+            current_chunk = overlap + " " + p + " "
     if current_chunk:
         chunks.append(current_chunk)
         
+    chunks = [c.strip() for c in chunks if c.strip()]
     print(f"Created {len(chunks)} chunks. Generating embeddings...")
     
-    # Batch size for Cohere API (up to 96 allowed)
     batch_size = 90
     all_embeddings = []
     
@@ -80,13 +66,12 @@ def init_rag():
         print(f"Embedding batch {i} to min({i+batch_size}, {len(chunks)})...")
         batch = chunks[i:i+batch_size]
         try:
-            # Send the whole batch in one API call
             emb = embed_text(batch)
             all_embeddings.append(emb)
-            time.sleep(2) # Small sleep between batches
+            time.sleep(2)
         except Exception as e:
             print(f"Error embedding batch: {e}")
-            time.sleep(10) # Wait 10 seconds if hit quota
+            time.sleep(10)
             try:
                 emb = embed_text(batch)
                 all_embeddings.append(emb)
@@ -98,66 +83,88 @@ def init_rag():
         
     final_embeddings = np.vstack(all_embeddings)
     
-    # Create FAISS index
     d = final_embeddings.shape[1]
     index = faiss.IndexFlatL2(d)
     index.add(final_embeddings)
     
-    # Save to disk
     faiss.write_index(index, 'faiss_index.bin')
     with open('chunks.json', 'w', encoding='utf-8') as f:
         json.dump(chunks, f)
         
     print("FAISS index built and saved!")
 
-def search_rag(query, k=3):
+def search_rag(query, k=3, threshold=0.8):
     if index is None or len(chunks) == 0:
         return ""
         
-    # Embed query
-    response = co.embed(
-        texts=[query],
-        model='embed-multilingual-v3.0',
-        input_type='search_query'
-    )
-    query_vec = np.array(response.embeddings, dtype=np.float32)
-    
-    # Search
-    distances, indices = index.search(query_vec, k)
-    
-    results = []
-    for i in indices[0]:
-        if i >= 0 and i < len(chunks):
-            results.append(chunks[i])
-            
-    return "\n\n---\n\n".join(results)
+    try:
+        result = genai.embed_content(
+            model="models/gemini-embedding-001",
+            content=query,
+            task_type="retrieval_query",
+            output_dimensionality=768
+        )
+        query_vec = np.array([result['embedding']], dtype=np.float32)
+        
+        distances, indices = index.search(query_vec, k)
+        
+        results = []
+        for dist, idx in zip(distances[0], indices[0]):
+            if idx >= 0 and idx < len(chunks) and dist < threshold:
+                results.append(chunks[idx])
+                
+        return "\n\n---\n\n".join(results)
+    except Exception as e:
+        print(f"Error in search_rag: {e}")
+        return ""
 
 async def generate_response(userPrompt, currentState, isTurnUpdate):
-    turn = currentState.get("turn", 1)
-    gold = currentState.get("gold", 0)
-    goods = currentState.get("goods", 0)
-    inflationRate = currentState.get("inflationRate", 0)
-    health = currentState.get("health", 0)
+    turn = currentState.get("round", 1)
+    gold_reserves = currentState.get("goldReserves", 0)
+    money = currentState.get("money", 0)
+    output = currentState.get("output", 0)
+    price = currentState.get("price", 100)
+    trust = currentState.get("trust", 100)
+    living = currentState.get("living", 100)
+    kingdom_title = currentState.get("kingdomTitle", "")
+    decision_log = currentState.get("decisionLog", [])
     
     if isTurnUpdate:
-        if inflationRate > 200:
-            return "CẢNH BÁO: Siêu lạm phát! (P = MV/Q đang mất kiểm soát)"
-        if inflationRate > 50:
-            return "Lạm phát đang tăng chóng mặt. Hãy sản xuất thêm hàng hóa."
-        if goods < 200:
-            return "Kho lương thực đang cạn kiệt!"
+        if price > 200:
+            return "CẢNH BÁO: Mức giá đang tăng quá cao! (Lạm phát nghiêm trọng)"
+        if output < 500:
+            return "Sản lượng đang sụt giảm! Nền kinh tế đình trệ."
+        if trust < 40:
+            return "Người dân đang mất niềm tin vào triều đình!"
         return "Tình trạng ổn định."
         
-    sysPrompt = f"""Bạn là Chuyên viên Phân tích Kinh tế (AI Advisor) trong trò chơi Midas Dashboard.
-Tình trạng hiện tại của người chơi (Turn {turn}):
-- Vàng (Tiền tệ): {gold:.1f}
-- Hàng hóa (Lương thực): {goods}
-- Lạm phát: {inflationRate:.1f}%
-- Sức khỏe cộng đồng: {health} HP
+    sysPrompt = f"""Bạn là Cố vấn Hoàng gia AI trong trò chơi mô phỏng kinh tế "Nghịch Lý Midas".
+Cốt truyện: Bạn đóng vai một người thầy già dặn (như Silenus), đã từng chứng kiến bi kịch vua Midas vô tình biến con gái thành vàng. Midas sau đó đã gột rửa lời nguyền tại sông Pactolus. Giờ đây, không còn phép thuật, ngài trị vì một vương quốc đang đối mặt với khủng hoảng kinh tế. Trách nhiệm của bạn là phân tích các quyết định của ngài, liên hệ với bài học quá khứ.
+Giọng điệu: Hoàng gia, thấu hiểu, uyên bác, đôi khi nhắc nhở nhẹ nhàng về sai lầm năm xưa. Ngắn gọn, không giáo điều.
 
-Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích. Trả lời bằng tiếng Việt chuyên nghiệp, ngắn gọn (2-3 câu)."""
+Tình trạng vương quốc:
+- Vòng hiện tại: {turn}/4
+- Dự trữ vàng: {gold_reserves:.1f} oz
+- Lượng tiền lưu hành: {money:.1f}
+- Sản lượng hàng hóa: {output:.1f}
+- Mức giá (Lạm phát): {price:.1f} (Chuẩn 100)
+- Niềm tin dân chúng: {trust:.1f}%
+- Đời sống (Sức mua thực tế): {living:.1f} (Chuẩn 100)"""
 
-    # RAG Search
+    if kingdom_title:
+        sysPrompt += f"\n\nDanh hiệu vương quốc hiện tại: {kingdom_title}"
+
+    if decision_log:
+        log_lines = []
+        for i, d in enumerate(decision_log, 1):
+            log_lines.append(
+                f"Vòng {i} ({d.get('round','')}): chọn \"{d.get('choice','')}\" "
+                f"— nguyên lý: {d.get('concept','')} — tác động: {d.get('deltas',{})}"
+            )
+        sysPrompt += "\n\nNhật ký quyết định của người chơi:\n" + "\n".join(log_lines)
+
+    sysPrompt += "\n\nBạn có nhiệm vụ giải thích các quy luật kinh tế vĩ mô cơ bản dựa trên các quyết định của người chơi. Trả lời bằng tiếng Việt, phong cách hoàng gia, thông thái, ngắn gọn (2-3 câu)."
+
     rag_context = search_rag(userPrompt)
     
     if rag_context:
@@ -166,15 +173,12 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
 {rag_context}
 [[KẾT THÚC TRÍCH ĐOẠN]]"""
 
-    finalPrompt = sysPrompt + "\n\nYêu cầu/Câu hỏi: " + userPrompt
-
-    # Use loop.run_in_executor to avoid blocking the async event loop with sync API call
     loop = asyncio.get_event_loop()
     def api_call():
-        response = co.chat(
-            message=finalPrompt,
-            model='command-a-03-2025',
-            temperature=0.3
+        model = genai.GenerativeModel('gemini-flash-latest', system_instruction=sysPrompt)
+        response = model.generate_content(
+            userPrompt,
+            generation_config={"max_output_tokens": 300, "temperature": 0.7}
         )
         return response.text
         
@@ -183,7 +187,10 @@ Người chơi vừa yêu cầu hoặc hệ thống vừa yêu cầu phân tích
         return reply.strip()
     except Exception as e:
         print(f"Error generating response: {e}")
-        return "Lỗi kết nối AI Advisor (Cohere). Vui lòng kiểm tra lại cấu hình."
+        err_str = str(e).lower()
+        if 'api key' in err_str or 'api_key' in err_str or '401' in err_str or 'unauthorized' in err_str or '403' in err_str:
+            return "Lỗi: API Key của Google Gemini không hợp lệ hoặc chưa được thiết lập đúng. Bệ hạ vui lòng kiểm tra lại."
+        return f"Lỗi kết nối AI Advisor (Gemini). Bệ hạ vui lòng kiểm tra lại cấu hình."
 
 # Build index on script load (or load from disk)
 init_rag()

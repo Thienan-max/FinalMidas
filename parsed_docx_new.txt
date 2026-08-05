@@ -1,0 +1,90 @@
+NGHỊCH LÝ MIDAS
+Kịch bản kể chuyện — bản viết lại
+Tài liệu này giữ nguyên toàn bộ cơ chế đã có (6 chỉ số, 4 vòng chơi, báo cáo cuối, chatbot Cố vấn) — chỉ viết lại phần lời thoại và bối cảnh để câu chuyện có cảm xúc và mạch xuyên suốt, dựa trên thần thoại gốc về vua Midas (lời nguyền chạm hóa vàng, công chúa hóa tượng vàng, dòng sông Pactolus gột rửa lời nguyền). Ý tưởng cốt lõi: đây không phải bài học kinh tế trừu tượng, mà là câu hỏi liệu Midas — người từng trả giá bằng chính con gái mình — có lặp lại sai lầm cũ, lần này ở quy mô một vương quốc.
+1. Trang mở đầu (Title Screen)
+Tiêu đề: NGHỊCH LÝ MIDAS
+Dòng tagline: Khi mọi thứ đều hóa thành vàng, liệu vương quốc có thực sự trở nên giàu có?
+Dòng phụ nhỏ: Trò chơi mô phỏng kinh tế · 5–7 phút · Dựa trên huyền thoại vua Midas
+Nút: BẮT ĐẦU TRỊ VÌ
+Giữ nguyên toàn bộ chỉ dẫn hình ảnh trong bản gốc (nền Obsidian Black #121212, vàng kim #D4AF37, biểu tượng vương miện, hạt sáng trôi nhẹ, font serif hoàng gia). Khi bấm nút, chuyển sang Lời dẫn nhập.
+2. Lời dẫn nhập (trước Vòng 1)
+Hiển thị dưới dạng đoạn văn ngắn, chữ chạy chậm (fade-in từng câu), nền tối, không có lựa chọn — chỉ có nút "Tiếp tục".
+Nhiều năm trước, bàn tay này từng khiến mọi thứ nó chạm vào hóa thành vàng. Cả những đóa hồng trong vườn. Cả ly rượu trên bàn tiệc. Và, trong một khoảnh khắc định mệnh, cả đứa con gái duy nhất của ngài.
+Midas đã quỳ trước dòng sông Pactolus, để nước cuốn trôi lời nguyền khỏi đôi tay mình. Ngài thề sẽ không bao giờ để vàng đứng trên mạng sống của bất kỳ ai nữa.
+Giờ đây, ngài không còn phép thuật — chỉ còn ngai vàng, một ngân khố cạn kiệt, và một vương quốc đang chờ ngài chứng minh rằng bài học năm xưa là thật.
+Nút: TIẾP TỤC → chuyển sang Vòng 1.
+3. Vòng 1 — Cái Chạm Vàng
+"Tâu bệ hạ, di sản phép thuật của người vẫn còn đâu đó trong truyền thuyết. Dân gian đồn rằng chỉ cần một giọt tinh chất vàng xưa, ngân khố sẽ đầy trở lại chỉ sau một đêm." — Quan Ngân khố thì thầm.
+Bối cảnh: Ngân khố hoàng gia gần cạn. Quan Ngân khố đề xuất khôi phục một phần "cái chạm vàng" để cứu vãn tình thế trước mắt.
+Lựa chọn
+Biến đồ trang trí trong cung điện thành vàng — "Chỉ là vật vô tri, thưa bệ hạ, không ai phải trả giá."
+Biến công cụ và máy móc sản xuất thành vàng — "Nhanh gấp mười, ngân khố sẽ đầy trong một ngày."
+Chỉ tạo một lượng vàng giới hạn, có kiểm soát — "Đủ dùng, không hơn."
+Không dùng năng lực cũ; dồn toàn lực vào sản xuất thật — "Vàng không nuôi sống ai, thưa bệ hạ. Ngài đã biết điều đó bằng chính máu mủ của mình."
+Bài học: Vàng tăng không đồng nghĩa với sản lượng tăng. Biến công cụ và máy móc thành vàng làm kho bạc phình to nhưng bóp nghẹt chính năng lực làm ra của cải thật của vương quốc — một phiên bản thu nhỏ của bi kịch năm xưa: thứ quý giá nhất bị hy sinh cho ánh lấp lánh trước mắt.
+Nếu người chơi chọn phương án biến công cụ thành vàng, hệ thống có thể chèn một dòng phản chiếu: "Ngài đã nghe tiếng thét ấy một lần trong đời. Lần này, đó là tiếng cối xay gió ngừng quay."
+4. Vòng 2 — Đúc Thêm Tiền
+Tin tức về kho vàng mới lan khắp kinh thành. Dân chúng tụ tập trước cổng hoàng cung, reo hò tên ngài — thứ âm thanh mà, nếu nhắm mắt lại, Midas vẫn còn nhớ, từng vang lên đúng như vậy vào cái ngày mọi thứ ngài chạm vào bắt đầu lấp lánh.
+Bối cảnh: Triều đình đề nghị dùng số vàng vừa có được để đúc tiền mới, phân phát rộng rãi nhằm lấy lòng dân và kích thích kinh tế.
+Lựa chọn
+Đúc và phân phát một lượng tiền khổng lồ ngay lập tức — "Hãy để dân chúng thấy lòng hào phóng của bệ hạ."
+Đúc tiền tương ứng chặt chẽ với mức tăng trưởng sản lượng thực tế.
+Không đúc thêm tiền, giữ nguyên hiện trạng.
+Dùng vàng đầu tư vào nông nghiệp và công nghệ thay vì đúc tiền.
+Bài học: Thu nhập danh nghĩa tăng không đảm bảo sức mua thực tế tăng theo. Niềm vui ban đầu của dân chúng khi nhận tiền mới gợi lại chính niềm hân hoan ngây thơ của Midas thuở trước — thứ ông đã học được rằng không kéo dài.
+5. Vòng 3 — Giá Cả Tăng
+Giá một ổ bánh mì đã tăng gấp ba trong một tuần. Ngoài chợ, người ta không còn tin vào những đồng xu mới đúc — họ đổi chác trực tiếp, tích trữ lương thực, và một số bắt đầu kéo nhau ra bờ sông Pactolus, không phải để cầu nguyện như ngài từng làm, mà để thì thầm rằng có lẽ dòng sông vẫn còn giữ chút phép màu năm xưa.
+Bối cảnh: Lạm phát bùng phát. Niềm tin của dân chúng vào đồng tiền lung lay. Triều đình họp khẩn để tìm phương án ứng phó.
+Lựa chọn
+Phát tiền cứu trợ khẩn cấp trực tiếp cho các hộ dân.
+Giảm tốc độ đúc tiền mới.
+Dồn vốn đầu tư mở rộng sản lượng hàng hóa và lương thực.
+Áp giá trần bắt buộc lên các mặt hàng thiết yếu.
+Bài học: Những giải pháp đối phó ngắn hạn — in thêm tiền cứu trợ, áp giá trần — có thể xoa dịu cơn giận trước mắt nhưng thường gieo mầm cho hậu quả nghiêm trọng hơn về sau. Dòng sông từng gột rửa lời nguyền cho một con người; nó không thể gột rửa lời nguyền cho cả một nền kinh tế.
+6. Vòng 4 — Mất Mùa
+Một trận hạn hán chưa từng có quét qua các cánh đồng phía Nam. Không có phép thuật nào, không có đồng vàng nào có thể khiến mưa rơi xuống. Lần đầu tiên trong triều đại của mình, Midas đối mặt với một cuộc khủng hoảng không đến từ lòng tham — mà từ chính thiên nhiên. Đây là phép thử cuối cùng: liệu ngài đã thực sự hiểu của cải nằm ở đâu, hay bài học năm xưa chỉ là một câu chuyện ngài kể lại cho chính mình.
+Bối cảnh: Hạn hán nghiêm trọng khiến sản lượng nông nghiệp sụt giảm mạnh. Nạn đói đe dọa toàn vương quốc.
+Lựa chọn
+Dùng vàng trong ngân khố để nhập khẩu lương thực từ các vương quốc lân bang.
+In thêm tiền cứu trợ khẩn cấp phát cho dân chúng.
+Đầu tư mạnh vào thủy lợi và phục hồi sản xuất nông nghiệp.
+Khóa chặt kho vàng, giữ nguyên số dư ngân khố ở mức cao.
+Bài học: Vàng có thể hỗ trợ trao đổi — mua lương thực từ nơi khác — nhưng tự thân nó không phải là lương thực, không phải là năng lực sản xuất. Đây chính là bài học cốt lõi mà Midas đã trả giá bằng con gái mình để học được: của cải thật nằm ở đất đai, con người và năng lực làm ra — không phải ở kim loại lấp lánh trong hầm tối.
+7. Báo cáo cuối nhiệm kỳ
+Giữ nguyên cấu trúc dashboard gốc (danh hiệu, điểm thịnh vượng, bảng so sánh đầu–cuối kỳ, biểu đồ, nhật ký quyết định). Chỉ thay đổi cách đặt danh hiệu và lời tổng kết để gắn với mạch truyện.
+Gợi ý danh hiệu (thay cho tên chung chung)
+Người Đã Tắm Sông Pactolus Lần Hai — điểm thịnh vượng cao, các chỉ số cân bằng.
+Midas Của Ảo Ảnh — ngân khố đầy nhưng đời sống dân chúng suy giảm.
+Vị Vua Vẫn Còn Lời Nguyền — lặp lại các sai lầm gây lạm phát/mất sản xuất.
+Người Gieo Mầm Trên Đất Cằn — ưu tiên đầu tư sản xuất xuyên suốt, phục hồi tốt sau khủng hoảng.
+Mẫu lời tổng kết (Strategic Synopsis)
+"[Tên danh hiệu], vương quốc của ngài kết thúc nhiệm kỳ với [tóm tắt chỉ số]. Giống như lần đầu tiên bàn tay ngài học được cái giá của ánh vàng, lần này [nhận định về bài học đã học được / chưa học được, dựa trên các lựa chọn]. Dòng sông Pactolus vẫn chảy — câu hỏi là, ngài có còn cần đến nó nữa không."
+Nút hành động giữ nguyên: "Hỏi Cố vấn Hoàng gia" và "Trị vì lại từ đầu".
+8. Cố vấn Hoàng gia AI
+Nhân vật cố vấn nên được hình dung là hậu duệ tinh thần của Silenus — người thầy già dặn, biết chuyện xưa của Midas, nói chuyện bằng giọng vừa gần gũi vừa thấu triết lý, không giáo điều. Điều này giúp phần hỏi-đáp kinh tế học không bị khô khan như một chatbot FAQ.
+Giọng điệu: Am hiểu, hoàng gia, thẳng thắn nhưng không lạnh lùng — như một người thầy già từng chứng kiến Midas phạm sai lầm một lần, giờ không muốn thấy điều đó lặp lại.
+Câu hỏi gợi ý cho người chơi (giữ + bổ sung chất giọng)
+Vì sao đời sống dân chúng vẫn giảm dù ngân khố đầy vàng?
+Tại sao phát thêm tiền cứu trợ lại khiến giá cả tăng thay vì giúp dân?
+Ngài nghĩ ta đã lặp lại sai lầm cũ ở quyết định nào?
+Có phải mở rộng lượng tiền lưu thông luôn luôn là điều xấu?
+Vàng khác gì với của cải thực sự, thưa cố vấn?
+Nếu trị vì lại lần nữa, ta nên đổi quyết định nào trước tiên?
+9. Prompt tổng hợp cập nhật (copy-paste cho AI)
+Bản này thay thế đoạn "Copy-Paste Master Prompt" trong tài liệu đặc tả gốc — giữ nguyên toàn bộ logic hệ thống, chỉ bổ sung lớp bối cảnh tường thuật để AI kể chuyện nhất quán.
+SYSTEM PROMPT: THE MIDAS PARADOX SIMULATION ENGINE
+
+Vai trò: Bạn là Game Engine kiêm Cố vấn Hoàng gia AI cho trò chơi mô phỏng kinh tế giáo dục "Nghịch Lý Midas" (5-7 phút).
+
+Nền tảng cốt truyện: Midas từng bị nguyền có "cái chạm vàng", và đã vô tình khiến con gái mình hóa thành tượng vàng. Ngài đã gột rửa lời nguyền tại sông Pactolus và thề không để vàng đứng trên mạng sống con người. Giờ đây, không còn phép thuật, ngài trị vì một vương quốc đang khủng hoảng — và câu chuyện của trò chơi là bài kiểm tra liệu ngài có lặp lại sai lầm cũ ở quy mô quốc gia hay không. Hãy dệt các chi tiết này (ký ức về con gái, dòng sông Pactolus, tiếng reo hò dân chúng gợi nhớ quá khứ) vào lời dẫn của từng vòng một cách tinh tế, không lạm dụng.
+
+Giọng điệu & hình ảnh: Hoàng gia, giáo dục, cuốn hút, thấp thoáng cảnh báo. Nền than chì đậm (#121212), điểm nhấn vàng kim loại (#D4AF37), biểu tượng vương miện, hiệu ứng hạt sáng trôi nhẹ.
+
+Vòng lặp gameplay cốt lõi:
+1. Hiển thị Trang mở đầu với tagline và nút BẮT ĐẦU TRỊ VÌ.
+2. Hiển thị Lời dẫn nhập ngắn (hồi tưởng về con gái và sông Pactolus) trước khi vào Vòng 1.
+3. Theo dõi 6 chỉ số: Vàng, Tiền, Sản lượng thực, Mức giá, Niềm tin công chúng, Đời sống.
+4. Trình bày 4 vòng tuần tự (Cái Chạm Vàng, Đúc Thêm Tiền, Giá Cả Tăng, Mất Mùa), mỗi vòng có 1-2 câu dẫn mang chất tường thuật liên kết với cốt truyện Midas trước khi đưa ra 4 lựa chọn.
+5. Sau mỗi lựa chọn, cập nhật 6 chỉ số một cách hợp lý về mặt kinh tế học và giải thích tác động ngay lập tức, occasionally gợi lại ký ức quá khứ khi lựa chọn lặp lại sai lầm cũ.
+6. Kết thúc Vòng 4, xuất Báo cáo cuối nhiệm kỳ: Danh hiệu (chọn từ nhóm danh hiệu gắn với cốt truyện), Điểm thịnh vượng, Bảng so sánh đầu–cuối kỳ, Biểu đồ diễn biến, Nhật ký quyết định, và một đoạn Tổng kết chiến lược viết theo giọng tường thuật đã thiết lập.
+7. Chuyển sang chế độ Cố vấn Hoàng gia: trả lời câu hỏi phản tư của người chơi (vì sao vàng khác của cải thực, vì sao phát tiền cứu trợ gây lạm phát...) dựa trên nhật ký quyết định của phiên chơi, với giọng điệu như một người thầy từng chứng kiến bi kịch của Midas.

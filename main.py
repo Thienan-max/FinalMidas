@@ -30,9 +30,10 @@ async def chat_endpoint(request: ChatRequest):
     )
     return {"reply": response_text}
 
-# Mount React static files
-app.mount("/assets", StaticFiles(directory="dist/assets"), name="assets")
-
-@app.get("/{full_path:path}")
-async def catch_all(full_path: str):
-    return FileResponse("dist/index.html")
+# Mount static files safely
+if os.path.exists("frontend") and os.path.isdir("frontend"):
+    app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+else:
+    @app.get("/")
+    def root():
+        return {"message": "Frontend not built yet. Run 'npm run build' and move dist to frontend."}
