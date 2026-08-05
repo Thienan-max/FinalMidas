@@ -18,6 +18,7 @@ export interface MetricDelta {
 
 export interface ChoiceOption {
   id: string;
+  image: string;
   title: string;
   description: string;
   historicalContext: string;

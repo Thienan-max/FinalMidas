@@ -3,28 +3,38 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { GamePhase, EconomicMetrics, DecisionLog, ChoiceOption, AdvisorMessage } from './types';
-import { INITIAL_METRICS, GAME_ROUNDS } from './data/roundsData';
-import { calculateNewMetrics, determineKingdomTitle, calculateProsperityScore } from './utils/calculator';
-import { soundFx } from './utils/audio';
+import React, { useState } from "react";
+import {
+  GamePhase,
+  EconomicMetrics,
+  DecisionLog,
+  ChoiceOption,
+  AdvisorMessage,
+} from "./types";
+import { INITIAL_METRICS, GAME_ROUNDS } from "./data/roundsData";
+import {
+  calculateNewMetrics,
+  determineKingdomTitle,
+  calculateProsperityScore,
+} from "./utils/calculator";
+import { soundFx } from "./utils/audio";
 
-import { Header } from './components/Header';
-import { ParticlesBackground } from './components/ParticlesBackground';
-import { TitleScreen } from './components/TitleScreen';
-import { PrologueScreen } from './components/PrologueScreen';
-import { IndicatorOverview } from './components/IndicatorOverview';
-import { RoundView } from './components/RoundView';
-import { RoundResultModal } from './components/RoundResultModal';
-import { EndOfTermReport } from './components/EndOfTermReport';
-import { AIAdvisorChat } from './components/AIAdvisorChat';
-import { AIAdvisorDrawer } from './components/AIAdvisorDrawer';
-import { AdvisorFAB } from './components/AdvisorFAB';
-import { GlossaryModal } from './components/GlossaryModal';
-import { JourneyModal } from './components/JourneyModal';
+import { Header } from "./components/Header";
+import { ParticlesBackground } from "./components/ParticlesBackground";
+import { TitleScreen } from "./components/TitleScreen";
+import { PrologueScreen } from "./components/PrologueScreen";
+import { IndicatorOverview } from "./components/IndicatorOverview";
+import { RoundView } from "./components/RoundView";
+import { RoundResultModal } from "./components/RoundResultModal";
+import { EndOfTermReport } from "./components/EndOfTermReport";
+import { AIAdvisorChat } from "./components/AIAdvisorChat";
+import { AIAdvisorDrawer } from "./components/AIAdvisorDrawer";
+import { AdvisorFAB } from "./components/AdvisorFAB";
+import { GlossaryModal } from "./components/GlossaryModal";
+import { JourneyModal } from "./components/JourneyModal";
 
 export default function App() {
-  const [phase, setPhase] = useState<GamePhase>('title');
+  const [phase, setPhase] = useState<GamePhase>("title");
   const [currentRoundIdx, setCurrentRoundIdx] = useState<number>(0);
   const [metrics, setMetrics] = useState<EconomicMetrics>(INITIAL_METRICS);
   const [decisionLogs, setDecisionLogs] = useState<DecisionLog[]>([]);
@@ -34,7 +44,8 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [isJourneyOpen, setIsJourneyOpen] = useState<boolean>(false);
-  const [isAdvisorDrawerOpen, setIsAdvisorDrawerOpen] = useState<boolean>(false);
+  const [isAdvisorDrawerOpen, setIsAdvisorDrawerOpen] =
+    useState<boolean>(false);
 
   const handleToggleSound = () => {
     soundFx.enabled = !soundEnabled;
@@ -42,7 +53,7 @@ export default function App() {
   };
 
   const handleShowPrologue = () => {
-    setPhase('prologue');
+    setPhase("prologue");
   };
 
   const handleStartGame = () => {
@@ -51,7 +62,7 @@ export default function App() {
     setCurrentRoundIdx(0);
     setPendingResult(null);
     setAdvisorMessages([]);
-    setPhase('simulation');
+    setPhase("simulation");
   };
 
   const handleSelectOption = (option: ChoiceOption) => {
@@ -87,14 +98,15 @@ export default function App() {
     if (currentRoundIdx < GAME_ROUNDS.length - 1) {
       setCurrentRoundIdx((prev) => prev + 1);
     } else {
-      setPhase('report');
+      setPhase("report");
     }
   };
 
-  const { title, tagline, narrativeSynopsis, badgeColor } = determineKingdomTitle(metrics, calculateProsperityScore(metrics));
+  const { title, tagline, narrativeSynopsis, badgeColor } =
+    determineKingdomTitle(metrics, calculateProsperityScore(metrics));
 
   // Regret Pattern Calculation
-  const badChoicesCount = decisionLogs.filter(log => {
+  const badChoicesCount = decisionLogs.filter((log) => {
     const impactPrice = log.deltas.priceLevel;
     const impactLiving = log.deltas.livingStandard;
     return impactPrice > 100 || impactLiving < 0;
@@ -102,13 +114,15 @@ export default function App() {
   const hasRegretPattern = badChoicesCount >= 2;
 
   // Tính toán props động cho advisor tuỳ theo giai đoạn hiện tại
-  const advisorWelcomeVariant: 'fresh' | 'mid-game' | 'completed' =
-    decisionLogs.length === 0 ? 'fresh'
-    : decisionLogs.length < GAME_ROUNDS.length ? 'mid-game'
-    : 'completed';
+  const advisorWelcomeVariant: "fresh" | "mid-game" | "completed" =
+    decisionLogs.length === 0
+      ? "fresh"
+      : decisionLogs.length < GAME_ROUNDS.length
+        ? "mid-game"
+        : "completed";
 
   const advisorTitle =
-    advisorWelcomeVariant === 'completed' ? title : 'Chưa Bắt Đầu Trị Vì';
+    advisorWelcomeVariant === "completed" ? title : "Chưa Bắt Đầu Trị Vì";
 
   return (
     <div className="min-h-screen bg-[#121212] text-stone-100 font-sans relative flex flex-col justify-between selection:bg-[#D4AF37] selection:text-stone-950">
@@ -126,20 +140,20 @@ export default function App() {
       />
 
       {/* App Body Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-4 relative z-10">
-        {phase === 'title' && (
+      <main className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 px-4 py-3">
+        {phase === "title" && (
           <TitleScreen
             onStart={handleShowPrologue}
             onOpenGlossary={() => setIsGlossaryOpen(true)}
           />
         )}
 
-        {phase === 'prologue' && (
+        {phase === "prologue" && (
           <PrologueScreen onContinue={handleStartGame} />
         )}
 
-        {phase === 'simulation' && (
-          <div className="space-y-4">
+        {phase === "simulation" && (
+          <div className="space-y-3">
             {/* Live Indicator Dashboard at the Top */}
             <IndicatorOverview
               metrics={metrics}
@@ -160,12 +174,12 @@ export default function App() {
           </div>
         )}
 
-        {phase === 'report' && (
+        {phase === "report" && (
           <EndOfTermReport
             logs={decisionLogs}
             initialMetrics={INITIAL_METRICS}
             finalMetrics={metrics}
-            onConsultAdvisor={() => setPhase('advisor')}
+            onConsultAdvisor={() => setPhase("advisor")}
             onRestart={handleStartGame}
             onOpenGlossary={() => setIsGlossaryOpen(true)}
             titleResult={{ title, tagline, narrativeSynopsis, badgeColor }}
@@ -173,12 +187,12 @@ export default function App() {
           />
         )}
 
-        {phase === 'advisor' && (
+        {phase === "advisor" && (
           <AIAdvisorChat
             logs={decisionLogs}
             metrics={metrics}
             title={title}
-            onBackToReport={() => setPhase('report')}
+            onBackToReport={() => setPhase("report")}
             onRestart={handleStartGame}
             onOpenGlossary={() => setIsGlossaryOpen(true)}
             messages={advisorMessages}
@@ -212,7 +226,7 @@ export default function App() {
         phase={phase}
       />
 
-      {phase !== 'advisor' && (
+      {(phase === "simulation" || phase === "report") && (
         <AdvisorFAB onClick={() => setIsAdvisorDrawerOpen(true)} />
       )}
 
@@ -228,9 +242,11 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="py-4 border-t border-[#D4AF37]/10 text-center text-xs text-stone-500 font-mono z-10 relative bg-[#121212]/80">
-        <p>The Midas Paradox Simulation Engine • Educational Economic Laboratory</p>
-      </footer>
+      {phase !== "title" && (
+        <footer className="relative z-10 border-t border-[#D4AF37]/10 bg-[#121212]/80 py-4 text-center text-xs text-stone-500">
+          <p>Nghịch lý Midas • Phòng thí nghiệm kinh tế tương tác</p>
+        </footer>
+      )}
     </div>
   );
 }

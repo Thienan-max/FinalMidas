@@ -360,7 +360,7 @@ async function sendMessage() {
     appendMessage('...', 'advisor', loadingId);
     
     try {
-        const res = await fetch('https://midas-game-1.onrender.com/chat', {
+        const res = await fetch('http://localhost:8000/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

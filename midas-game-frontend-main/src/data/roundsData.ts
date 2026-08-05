@@ -23,6 +23,7 @@ export const GAME_ROUNDS: GameRound[] = [
     options: [
       {
         id: 'r1_opt1',
+        image: '/images/choices/r1-mint-all.webp',
         title: 'Đúc Tất Cả Thành Tiền Xu',
         description:
           'Chuyển hóa và đúc toàn bộ số vàng mới thành đồng florin lưu thông ngay lập tức. Trả hết nợ hoàng gia và phát cho mỗi hộ gia đình một túi tiền vàng nặng trịch.',
@@ -45,6 +46,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r1_opt2',
+        image: '/images/choices/r1-lock-treasury.webp',
         title: 'Khóa Vàng Trong Kho Báu Hoàng Gia',
         description:
           'Cất giữ số vàng mới làm quỹ dự trữ chiến lược. Giữ nghiêm hạn ngạch đúc tiền hiện tại và tuyên bố sự ổn định tiền tệ được bảo chứng bằng vàng.',
@@ -67,6 +69,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r1_opt3',
+        image: '/images/choices/r1-build-infrastructure.webp',
         title: 'Đầu Tư Vào Cơ Sở Hạ Tầng Sản Xuất',
         description:
           'Dùng vàng nhập khẩu máy móc nước ngoài, cày sắt chất lượng cao, giống gia súc tốt, đồng thời xây dựng cầu dẫn nước bằng đá và kho chứa ngũ cốc.',
@@ -102,6 +105,7 @@ export const GAME_ROUNDS: GameRound[] = [
     options: [
       {
         id: 'r2_opt1',
+        image: '/images/choices/r2-cash-handout.webp',
         title: 'Phát Tiền Trợ Cấp Toàn Dân',
         description:
           'Đúc 1.200.000 đồng vàng mới và ban tặng 100 florin cho mỗi thần dân để kích thích chi tiêu tiêu dùng và thương mại tại các chợ địa phương.',
@@ -124,6 +128,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r2_opt2',
+        image: '/images/choices/r2-debase-coins.webp',
         title: 'Pha Tạp Tiền Xu (Thêm Kim Loại Cơ Bản)',
         description:
           'Pha 50% đồng vào hợp kim đúc để tăng gấp ba số lượng tiền xu xuất xưởng mà không làm giảm lượng vàng dự trữ trong ngân khố.',
@@ -146,6 +151,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r2_opt3',
+        image: '/images/choices/r2-targeted-port.webp',
         title: 'Trợ Cấp Sản Xuất Mục Tiêu & Cảng Ngũ Cốc',
         description:
           'Đúc một lượng tiền vừa phải chỉ để tài trợ cho các kho lương thực nhà nước, cối xay gió và mở rộng cảng biển.',
@@ -181,6 +187,7 @@ export const GAME_ROUNDS: GameRound[] = [
     options: [
       {
         id: 'r3_opt1',
+        image: '/images/choices/r3-price-ceiling.webp',
         title: 'Áp Đặt Giá Trần Nghiêm Ngặt',
         description:
           'Ban hành sắc lệnh hoàng gia cấm bán lúa mì hoặc len cao hơn mức giá cơ sở lịch sử. Đe dọa bỏ tù những kẻ hét giá.',
@@ -203,6 +210,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r3_opt2',
+        image: '/images/choices/r3-maritime-trade.webp',
         title: 'Mở Rộng Thương Mại Hàng Hải Với Nước Ngoài',
         description:
           'Sử dụng vàng dự trữ thuê các hạm đội thương mại Địa Trung Hải nhập khẩu lượng lớn lúa mì và dệt may nước ngoài.',
@@ -225,6 +233,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r3_opt3',
+        image: '/images/choices/r3-tax-tighten.webp',
         title: 'Đánh Thuế Vàng Thặng Dư & Thắt Chặt Tiền Tệ',
         description:
           'Đánh thuế 15% vào các kho vàng tư nhân và thu hồi các đồng xu thu được khỏi lưu thông để hạ nhiệt thị trường.',
@@ -260,6 +269,7 @@ export const GAME_ROUNDS: GameRound[] = [
     options: [
       {
         id: 'r4_opt1',
+        image: '/images/choices/r4-emergency-gold.webp',
         title: 'Phát Tiền Vàng Cứu Trợ Khẩn Cấp',
         description:
           'Phát 300 florin tiền mặt cứu trợ cho mỗi gia đình để họ có thể chi trả cho giá bánh mì đang tăng vọt.',
@@ -282,6 +292,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r4_opt2',
+        image: '/images/choices/r4-import-grain.webp',
         title: 'Dùng Vàng Dự Trữ Mua Ngũ Cốc Cứu Trợ Nước Ngoài',
         description:
           'Cử các thuyền galê hoàng gia chở vàng ngân khố đến các đế quốc láng giềng không bị ảnh hưởng bởi dịch bệnh để mua dự trữ ngũ cốc khẩn cấp.',
@@ -304,6 +315,7 @@ export const GAME_ROUNDS: GameRound[] = [
       },
       {
         id: 'r4_opt3',
+        image: '/images/choices/r4-ration-irrigation.webp',
         title: 'Phân Phối Lương Thực & Xây Công Trình Thủy Lợi',
         description:
           'Lập các bếp ăn từ thiện của nhà nước với dự trữ ngũ cốc chiến lược, đồng thời thuê nông dân đang đói làm việc tại các công trình đào kênh tưới tiêu khẩn cấp.',
