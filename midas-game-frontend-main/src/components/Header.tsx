@@ -1,5 +1,5 @@
 import React from "react";
-import { Volume2, VolumeX, BookOpen, RotateCcw, Scroll } from "lucide-react";
+import { Volume2, VolumeX, BookOpen, RotateCcw, Scroll, FileText, List } from "lucide-react";
 import { soundFx } from "../utils/audio";
 
 interface HeaderProps {
@@ -8,6 +8,8 @@ interface HeaderProps {
   onToggleSound: () => void;
   onOpenGlossary: () => void;
   onOpenJourney: () => void;
+  onOpenSummary: () => void;
+  onOpenDetail: () => void;
   onRestart: () => void;
 }
 
@@ -17,6 +19,8 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSound,
   onOpenGlossary,
   onOpenJourney,
+  onOpenSummary,
+  onOpenDetail,
   onRestart,
 }) => {
   return (
@@ -73,6 +77,38 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span className="hidden md:inline">Thuật ngữ</span>
+            </button>
+          )}
+
+          {/* Summary Button */}
+          {currentPhase !== "title" && (
+            <button
+              onClick={() => {
+                soundFx.playClickSound();
+                onOpenSummary();
+              }}
+              id="open-summary-btn"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#D4AF37] text-xs tracking-wider uppercase font-sans border border-[#D4AF37] transition-all shadow-sm active:scale-95 cursor-pointer"
+              title="Mở Tóm tắt Kiến thức"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span className="hidden md:inline">Tóm tắt</span>
+            </button>
+          )}
+
+          {/* Detail Button */}
+          {currentPhase !== "title" && (
+            <button
+              onClick={() => {
+                soundFx.playClickSound();
+                onOpenDetail();
+              }}
+              id="open-detail-btn"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#D4AF37] text-xs tracking-wider uppercase font-sans border border-[#D4AF37] transition-all shadow-sm active:scale-95 cursor-pointer"
+              title="Mở Chi tiết Báo cáo"
+            >
+              <List className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span className="hidden md:inline">Chi tiết</span>
             </button>
           )}
 

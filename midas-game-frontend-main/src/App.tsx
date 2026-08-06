@@ -32,6 +32,8 @@ import { AIAdvisorDrawer } from "./components/AIAdvisorDrawer";
 import { AdvisorFAB } from "./components/AdvisorFAB";
 import { GlossaryModal } from "./components/GlossaryModal";
 import { JourneyModal } from "./components/JourneyModal";
+import { SummaryModal } from "./components/SummaryModal";
+import { DetailModal } from "./components/DetailModal";
 
 export default function App() {
   const [phase, setPhase] = useState<GamePhase>("title");
@@ -44,6 +46,8 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [isJourneyOpen, setIsJourneyOpen] = useState<boolean>(false);
+  const [isSummaryOpen, setIsSummaryOpen] = useState<boolean>(false);
+  const [isDetailOpen, setIsDetailOpen] = useState<boolean>(false);
   const [isAdvisorDrawerOpen, setIsAdvisorDrawerOpen] =
     useState<boolean>(false);
 
@@ -136,6 +140,8 @@ export default function App() {
         onToggleSound={handleToggleSound}
         onOpenGlossary={() => setIsGlossaryOpen(true)}
         onOpenJourney={() => setIsJourneyOpen(true)}
+        onOpenSummary={() => setIsSummaryOpen(true)}
+        onOpenDetail={() => setIsDetailOpen(true)}
         onRestart={handleStartGame}
       />
 
@@ -224,6 +230,18 @@ export default function App() {
         currentRoundIdx={currentRoundIdx}
         totalRounds={GAME_ROUNDS.length}
         phase={phase}
+      />
+
+      {/* Summary Modal */}
+      <SummaryModal
+        isOpen={isSummaryOpen}
+        onClose={() => setIsSummaryOpen(false)}
+      />
+
+      {/* Detail Modal */}
+      <DetailModal
+        isOpen={isDetailOpen}
+        onClose={() => setIsDetailOpen(false)}
       />
 
       {(phase === "simulation" || phase === "report") && (
